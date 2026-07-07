@@ -15,6 +15,9 @@ from app.api.v1.applications import router as applications_router
 from app.api.v1.candidate_profiles import (
     router as candidate_profile_router
 )
+from app.api.v1.recommendations import (
+    router as recommendation_router,
+)
 
 from app.core.logger import logger
 
@@ -31,6 +34,7 @@ app.include_router(user_router)
 app.include_router(jobs_router)
 app.include_router(applications_router)
 app.include_router(candidate_profile_router)
+app.include_router(recommendation_router)
 
 logger.info("RojgaarAI Backend Started Successfully")
 
