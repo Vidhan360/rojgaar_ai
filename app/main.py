@@ -5,10 +5,6 @@ from fastapi import FastAPI
 from app.database.base import Base
 from app.database.database import engine
 
-from app.models.user import User
-from app.models.job import Job
-from app.models.application import Application
-from app.models.candidate_profile import CandidateProfile
 
 from app.api.v1.auth import router as auth_router
 from app.api.v1.users import router as user_router
@@ -19,6 +15,9 @@ from app.api.v1.candidate_profiles import (
 )
 from app.api.v1.recommendations import (
     router as recommendation_router,
+)
+from app.api.v1.resume import (
+    router as resume_router,
 )
 
 from app.core.startup import build_faiss_index
@@ -52,6 +51,7 @@ app.include_router(jobs_router)
 app.include_router(applications_router)
 app.include_router(candidate_profile_router)
 app.include_router(recommendation_router)
+app.include_router(resume_router)
 
 logger.info("RojgaarAI Backend Started Successfully")
 

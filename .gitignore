@@ -1,28 +1,99 @@
+# ==========================
 # Python
+# ==========================
 __pycache__/
 *.py[cod]
 *.pyo
+*.pyd
+*.so
 
+# ==========================
 # Virtual Environment
+# ==========================
 venv/
-.env
+.venv/
+env/
+ENV/
 
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# ==========================
 # IDE
+# ==========================
 .vscode/
 .idea/
+*.code-workspace
 
-# Python cache
+# ==========================
+# Python Tooling
+# ==========================
 .pytest_cache/
 .mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
-# Alembic cache
-*.db
-
+# ==========================
 # Logs
+# ==========================
 *.log
+logs/
 
-# macOS
+# ==========================
+# Database
+# ==========================
+*.db
+*.sqlite3
+
+# ==========================
+# Uploads
+# ==========================
+uploads/*
+!uploads/.gitkeep
+
+# ==========================
+# AI / ML
+# ==========================
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.bin
+
+# FAISS Index
+*.index
+*.faiss
+
+# Sentence Transformer Cache
+.cache/
+huggingface/
+
+# ==========================
+# Build / Distribution
+# ==========================
+build/
+dist/
+*.egg-info/
+
+# ==========================
+# OS Files
+# ==========================
 .DS_Store
-
-# Windows
 Thumbs.db
+
+# ==========================
+# Node (Frontend)
+# ==========================
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-lock.yaml
+
+# ==========================
+# Misc
+# ==========================
+*.tmp
+*.temp
