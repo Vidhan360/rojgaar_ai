@@ -7,6 +7,8 @@ from app.repositories.candidate_profile_repository import (
 )
 
 from app.ai.recommendation_engine import RecommendationEngine
+from app.ai.index_manager import IndexManager
+from app.ai.hybrid_engine import HybridRecommendationEngine
 
 
 class RecommendationService:
@@ -25,7 +27,7 @@ class RecommendationService:
         if profile is None:
             raise HTTPException(
                 status_code=404,
-                detail="Candidate profile not found."
+                detail="Candidate profile not found.",
             )
 
         jobs = JobRepository.get_all(db).all()
@@ -33,7 +35,14 @@ class RecommendationService:
         if not jobs:
             return []
 
-        return RecommendationEngine.recommend(
+        IndexManager.build(jobs)
+
+        recommendations = RecommendationEngine.recommend(
             candidate_profile=profile,
             jobs=jobs,
+        )
+
+        return HybridRecommendationEngine.combine(
+            recommendations,
+            profile,
         )
