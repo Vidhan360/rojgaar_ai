@@ -10,7 +10,7 @@ export const profileService = {
   async getProfile(): Promise<CandidateProfile> {
     const response =
       await api.get(
-        "/candidate-profile"
+        "/candidate-profile/me"
       );
 
     return response.data;
@@ -21,7 +21,7 @@ export const profileService = {
   ): Promise<CandidateProfile> {
     const response =
       await api.post(
-        "/candidate-profile",
+        "/candidate-profile/me",
         data
       );
 
@@ -33,7 +33,7 @@ export const profileService = {
   ): Promise<CandidateProfile> {
     const response =
       await api.put(
-        "/candidate-profile",
+        "/candidate-profile/me",
         data
       );
 

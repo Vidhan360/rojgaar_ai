@@ -1,10 +1,10 @@
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.database.base import Base
 from app.database.database import engine
-
 
 from app.api.v1.auth import router as auth_router
 from app.api.v1.users import router as user_router
@@ -45,6 +45,25 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+# -----------------------------
+# CORS Configuration
+# -----------------------------
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:8081",
+        "http://127.0.0.1:8081",
+        "http://localhost:19006",
+        "http://127.0.0.1:19006",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# -----------------------------
+# API Routes
+# -----------------------------
 app.include_router(auth_router)
 app.include_router(user_router)
 app.include_router(jobs_router)

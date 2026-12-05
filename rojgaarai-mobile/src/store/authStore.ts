@@ -7,14 +7,12 @@ import {
 } from "../utils/storage";
 
 import { User } from "../types/auth";
+import { authService } from "../services/auth.service";
 
 interface AuthState {
   token: string | null;
-
   user: User | null;
-
   isAuthenticated: boolean;
-
   isLoading: boolean;
 
   initialize: () => Promise<void>;
@@ -38,21 +36,41 @@ export const useAuthStore =
     isLoading: true,
 
     initialize: async () => {
-      const token = await getToken();
+      try {
+        const token = await getToken();
 
-      if (!token) {
+        if (!token) {
+          set({
+            token: null,
+            user: null,
+            isAuthenticated: false,
+            isLoading: false,
+          });
+
+          return;
+        }
+
+        // Verify token by fetching current user
+        const user =
+          await authService.getCurrentUser();
+
         set({
+          token,
+          user,
+          isAuthenticated: true,
           isLoading: false,
         });
+      } catch (error) {
+        // Invalid or expired token
+        await removeToken();
 
-        return;
+        set({
+          token: null,
+          user: null,
+          isAuthenticated: false,
+          isLoading: false,
+        });
       }
-
-      set({
-        token,
-        isAuthenticated: true,
-        isLoading: false,
-      });
     },
 
     login: async (token, user) => {
@@ -60,9 +78,7 @@ export const useAuthStore =
 
       set({
         token,
-
         user,
-
         isAuthenticated: true,
       });
     },
@@ -72,9 +88,7 @@ export const useAuthStore =
 
       set({
         token: null,
-
         user: null,
-
         isAuthenticated: false,
       });
     },

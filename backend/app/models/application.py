@@ -10,6 +10,7 @@ from sqlalchemy import (
 from sqlalchemy.orm import (
     Mapped,
     mapped_column,
+    relationship,
 )
 
 from app.database.base import Base
@@ -29,7 +30,7 @@ class Application(Base):
 
     id: Mapped[int] = mapped_column(
         primary_key=True,
-        index=True
+        index=True,
     )
 
     user_id: Mapped[int] = mapped_column(
@@ -42,10 +43,15 @@ class Application(Base):
 
     status: Mapped[ApplicationStatus] = mapped_column(
         SqlEnum(ApplicationStatus),
-        default=ApplicationStatus.APPLIED
+        default=ApplicationStatus.APPLIED,
     )
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime,
-        default=datetime.utcnow
+        default=datetime.utcnow,
+    )
+
+    job = relationship(
+        "Job",
+        lazy="joined",
     )

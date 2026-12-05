@@ -11,7 +11,7 @@ export const applicationService = {
   > {
     const response =
       await api.get(
-        "/applications"
+        "/applications/me"
       );
 
     return response.data;
@@ -27,5 +27,5 @@ export const applicationService = {
       );
 
     return response.data;
-  }
+  },
 };

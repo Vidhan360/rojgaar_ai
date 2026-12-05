@@ -1,20 +1,5 @@
-import {
-  SafeAreaView,
-  Text,
-} from "react-native";
+import RecommendationsScreen from "@/screens/recommendations/RecommendationsScreen";
 
 export default function Recommendations() {
-  return (
-    <SafeAreaView
-      style={{
-        flex: 1,
-
-        justifyContent: "center",
-
-        alignItems: "center",
-      }}
-    >
-      <Text>AI Recommendations</Text>
-    </SafeAreaView>
-  );
+  return <RecommendationsScreen />;
 }

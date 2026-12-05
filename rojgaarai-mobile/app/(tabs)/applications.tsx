@@ -1,20 +1,5 @@
-import {
-  SafeAreaView,
-  Text,
-} from "react-native";
+import ApplicationsScreen from "@/screens/applications/ApplicationsScreen";
 
 export default function Applications() {
-  return (
-    <SafeAreaView
-      style={{
-        flex: 1,
-
-        justifyContent: "center",
-
-        alignItems: "center",
-      }}
-    >
-      <Text>Applications</Text>
-    </SafeAreaView>
-  );
+  return <ApplicationsScreen />;
 }
